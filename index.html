@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Dein persönlicher Fitness- und Ernährungstracker.">
+<link rel="manifest" href="manifest.json">
+<title>FitTrack · Dein Training</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#111a2b;--panel2:#172238;--line:#283650;--text:#f4f7ff;--muted:#aab7ce;--blue:#43a5ff;--green:#32df9b;--yellow:#ffd45a;--red:#ff7f87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172545 0,#080d19 50%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(16px);border-bottom:1px solid #26334b}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#123b70,#18304d);display:grid;place-items:center;border:1px solid #3475bc;font-size:25px}.brand h1{font-size:21px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.view{display:none}.view.active{display:block}.section-title{font-size:19px;margin:5px 0 12px}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#141f33,#0f1727);border:1px solid var(--line);border-radius:19px;padding:15px;margin-bottom:12px;box-shadow:0 10px 24px #0002}.card h3{font-size:15px;margin:0 0 10px}.big{font-size:28px;font-weight:800;letter-spacing:-.7px}.unit{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{display:inline-flex;border:1px solid #34516e;background:#13243a;border-radius:999px;padding:4px 9px;color:#b9dcff;font-size:11px;font-weight:700}.progress{height:8px;background:#303c53;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:99px;width:0}.btn{border:1px solid #347ac5;background:linear-gradient(135deg,#174b85,#15335b);color:white;padding:11px 14px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:#19243a;border-color:#34445f}.btn.ghost{background:transparent;border-color:#35435a}.btn.danger{background:#401e2a;border-color:#7c3547}.btn:active{transform:scale(.99)}input,select{width:100%;background:#0b1322;color:var(--text);border:1px solid #35445f;border-radius:10px;padding:10px;font:inherit;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field{min-width:0;margin-bottom:10px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0a1020f2;border-top:1px solid #293650;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.nav button{background:none;border:0;color:#9aa8c2;font-size:10px;padding:5px 0;cursor:pointer}.nav button span{display:block;font-size:20px;margin-bottom:2px}.nav button.active{color:var(--blue);font-weight:800}.exercise{padding:12px 0;border-top:1px solid #27344b}.exercise:first-child{border-top:0}.exercise-name{font-weight:750}.exercise-meta{font-size:12px;color:var(--muted);margin:2px 0 8px}.setrow{display:grid;grid-template-columns:35px 1fr 1fr 40px;gap:7px;align-items:center;margin:6px 0}.setrow .setnum{font-size:12px;color:var(--muted)}.setrow input{padding:8px;text-align:center}.check{width:38px;height:38px;border-radius:10px;border:1px solid #3a4b67;background:#17243a;color:var(--green);font-size:18px}.check.done{background:#123d32;border-color:#23835f}.meal{border-top:1px solid #27344b;padding:10px 0}.meal:first-child{border-top:0}.smallbtn{padding:7px 10px;font-size:12px}.empty{color:var(--muted);padding:15px 0;text-align:center}.statline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #27344b}.statline:last-child{border-bottom:0}.notice{font-size:12px;color:#b9c8df;background:#111e31;border:1px solid #2b3c58;padding:10px;border-radius:12px}.chart{width:100%;height:130px;display:block}.footer-note{font-size:11px;color:#8796b0;margin:12px 2px}.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:22px}.big{font-size:32px}.card{padding:18px}.nav{left:50%;transform:translateX(-50%);max-width:760px;border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⚡</div><div><h1>FitTrack</h1><p>Trainieren. Essen. Fortschritt sehen.</p></div><div style="margin-left:auto" class="pill">LOKAL</div></div></header>
+<main>
+<section class="view active" id="dashboard">
+ <div class="row"><h2 class="section-title">Dein Überblick</h2><span class="sub" id="today"></span></div>
+ <div class="grid">
+  <div class="card"><h3>Kalorien heute</h3><div class="big"><span id="dashCalories">0</span></div><div class="unit">von <span id="dashGoal">2350</span> kcal</div><div class="progress"><span id="calProgress"></span></div><div class="sub"><span id="calLeft">2350</span> kcal übrig</div></div>
+  <div class="card"><h3>Eiweiß heute</h3><div class="big"><span id="dashProtein">0</span><span class="unit"> g</span></div><div class="unit">Ziel <span id="proteinGoalText">160</span> g</div><div class="progress"><span id="proteinProgress"></span></div><div class="sub">Für Regeneration & Muskelaufbau</div></div>
+ </div>
+ <div class="card"><div class="row"><h3>Deine Trainingswoche</h3><span class="pill">5 Tage</span></div><div id="weekSummary"></div><button class="btn" style="width:100%;margin-top:12px" onclick="showView('training')">Training öffnen →</button></div>
+ <div class="grid">
+  <div class="card"><h3>Bauchumfang</h3><div class="big"><span id="dashWaist">–</span><span class="unit"> cm</span></div><div class="sub">Letzter Eintrag</div></div>
+  <div class="card"><h3>Gewicht</h3><div class="big"><span id="dashWeight">–</span><span class="unit"> kg</span></div><div class="sub">Letzter Eintrag</div></div>
+ </div>
+ <div class="card"><h3>Dein Fokus</h3><div class="notice">Körperfett langsam reduzieren und gleichzeitig stärker werden. Achte auf gute Technik, genug Eiweiß und Erholung.</div></div>
+</section>
+<section class="view" id="training">
+ <div class="row"><h2 class="section-title">Training</h2><select id="workoutSelect" style="width:auto;max-width:180px" onchange="renderWorkout()"><option value="upper">Oberkörper</option><option value="legsA">Beine A · Dienstag</option><option value="legsB">Beine B · Donnerstag</option></select></div>
+ <div class="card"><div class="row"><div><h3 id="workoutTitle">Oberkörper</h3><div class="sub" id="workoutDesc">Montag · Mittwoch · Freitag</div></div><span class="pill" id="workoutCount">0/9</span></div><div class="progress"><span id="workoutProgress"></span></div><div id="exerciseList"></div><button class="btn" style="width:100%;margin-top:10px" onclick="finishWorkout()">Training für heute abschließen</button><button class="btn secondary" style="width:100%;margin-top:8px" onclick="resetWorkout()">Sätze zurücksetzen</button></div>
+ <div class="notice">Trage nach jedem Satz Gewicht und Wiederholungen ein. Hake den Satz ab, wenn du ihn erledigt hast. Die Einträge bleiben auf diesem Gerät gespeichert.</div>
+</section>
+<section class="view" id="nutrition">
+ <h2 class="section-title">Ernährung</h2>
+ <div class="card"><div class="row"><div><div class="sub">Kalorien aufgenommen</div><div class="big"><span id="foodCalories">0</span> <span class="unit">kcal</span></div></div><div style="text-align:right"><div class="sub">Tagesziel</div><div class="big" id="foodGoal">2350</div></div></div><div class="progress"><span id="foodProgress"></span></div><div class="grid"><div><div class="sub">Eiweiß</div><b id="foodProtein">0 g</b></div><div><div class="sub">Kohlenhydrate</div><b id="foodCarbs">0 g</b></div><div><div class="sub">Fett</div><b id="foodFat">0 g</b></div><div><div class="sub">Noch übrig</div><b id="foodRemaining">2350 kcal</b></div></div></div>
+ <div class="card"><h3>Mahlzeit erfassen</h3><form id="mealForm"><div class="field"><label for="mealName">Mahlzeit / Lebensmittel</label><input id="mealName" required placeholder="z. B. Skyr mit Beeren"></div><div class="fields"><div class="field"><label for="mealKcal">Kalorien (kcal)</label><input id="mealKcal" type="number" min="0" required placeholder="250"></div><div class="field"><label for="mealP">Eiweiß (g)</label><input id="mealP" type="number" min="0" step=".1" value="0"></div><div class="field"><label for="mealC">Kohlenhydrate (g)</label><input id="mealC" type="number" min="0" step=".1" value="0"></div><div class="field"><label for="mealF">Fett (g)</label><input id="mealF" type="number" min="0" step=".1" value="0"></div></div><button class="btn" type="submit" style="width:100%">Mahlzeit hinzufügen +</button></form></div>
+ <div class="card"><div class="row"><h3>Heutige Mahlzeiten</h3><button class="btn ghost smallbtn" onclick="clearMeals()">Alle löschen</button></div><div id="mealList"></div></div>
+ <div class="footer-note">Die Nährwerte gibst du selbst ein. Bei verpackten Produkten nutze am besten die Angaben auf dem Etikett.</div>
+</section>
+<section class="view" id="progress">
+ <h2 class="section-title">Dein Fortschritt</h2>
+ <div class="card"><h3>Neue Messung eintragen</h3><form id="measureForm"><div class="fields"><div class="field"><label for="measureDate">Datum</label><input id="measureDate" type="date" required></div><div class="field"><label for="measureWeight">Gewicht (kg)</label><input id="measureWeight" type="number" min="0" step=".1" placeholder="optional"></div><div class="field"><label for="measureWaist">Bauchumfang (cm)</label><input id="measureWaist" type="number" min="0" step=".1" placeholder="optional"></div></div><button class="btn" style="width:100%" type="submit">Messung speichern</button></form></div>
+ <div class="card"><h3>Verlauf · Gewicht</h3><canvas class="chart" id="weightChart"></canvas><div id="weightHistory"></div></div>
+ <div class="card"><h3>Verlauf · Bauchumfang</h3><canvas class="chart" id="waistChart"></canvas><div id="waistHistory"></div></div>
+ <div class="notice">Miss möglichst unter ähnlichen Bedingungen, etwa morgens. Tagesgewicht schwankt durch Wasser und Verdauung. Bauchumfang und Kraftentwicklung helfen, den Trend besser einzuschätzen.</div>
+</section>
+<section class="view" id="profile">
+ <h2 class="section-title">Einstellungen</h2>
+ <div class="card"><h3>Deine Tagesziele</h3><form id="goalForm"><div class="fields"><div class="field"><label for="goalKcal">Kalorien (kcal)</label><input id="goalKcal" type="number" min="500" max="6000" required></div><div class="field"><label for="goalProtein">Eiweiß (g)</label><input id="goalProtein" type="number" min="20" max="400" required></div></div><button class="btn" style="width:100%">Ziele speichern</button></form><p class="footer-note">Startwerte: 2.350 kcal und 160 g Eiweiß. Das sind vorläufige Werte, keine medizinische Vorgabe.</p></div>
+ <div class="card"><h3>Datensicherung</h3><p class="sub">Deine Daten werden in diesem Browser auf diesem Gerät gespeichert. Exportiere regelmäßig eine Sicherung, wenn dir deine Einträge wichtig sind.</p><div class="grid"><button class="btn secondary" onclick="exportData()">Daten exportieren</button><label class="btn secondary" style="text-align:center;cursor:pointer">Daten importieren<input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"></label></div><button class="btn danger" style="width:100%;margin-top:10px" onclick="wipeData()">Alle lokalen Daten löschen</button></div>
+ <div class="notice">Hinweis: „Lokal“ bedeutet, dass die Daten im Browser-Speicher liegen. Beim Löschen von Browserdaten oder Wechsel auf ein anderes Gerät können sie verloren gehen. Nutze den Export für eine Sicherung.</div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-view="dashboard" onclick="showView('dashboard')"><span>⌂</span>Übersicht</button>
+ <button data-view="training" onclick="showView('training')"><span>🏋</span>Training</button>
+ <button data-view="nutrition" onclick="showView('nutrition')"><span>🍎</span>Ernährung</button>
+ <button data-view="progress" onclick="showView('progress')"><span>▥</span>Fortschritt</button>
+ <button data-view="profile" onclick="showView('profile')"><span>⚙</span>Profil</button>
+</nav>
+<script>
+const KEY='fittrack_local_v1';
+const defaults={goals:{kcal:2350,protein:160},meals:{},measurements:[],workouts:{},completed:{}};
+let state=loadState();
+const plans={
+ upper:{title:'Oberkörper',desc:'Montag · Mittwoch · Freitag',exercises:[
+ ['Brustpresse',2,'8–12'],['Brustgestütztes Rudern',2,'8–12'],['Latzug breit',2,'8–12'],['Schulterdrücken',2,'8–12'],['Seitheben am Seilzug',2,'12–20'],['Face Pulls',2,'12–15'],['Bizepscurls',2,'10–15'],['Trizepsmaschine sitzend',2,'10–15'],['Trizepsdrücken am Seil',2,'10–15']]},
+ legsA:{title:'Beine A · Vorderseite',desc:'Dienstag · Fokus Oberschenkelvorderseite',exercises:[
+ ['Beinpresse',3,'8–12'],['Beinstrecker',2,'10–15'],['Beinbeuger',2,'10–15'],['Gesäßmaschine (optional)',2,'10–15'],['Abduktoren',2,'12–20'],['Adduktoren',2,'12–20'],['Wadenmaschine',2,'12–20']]},
+ legsB:{title:'Beine B · Rückseite',desc:'Donnerstag · Fokus Beinbeuger & Gesäß',exercises:[
+ ['Beinbeuger',3,'10–15'],['Beinpresse',2,'10–15'],['Beinstrecker',2,'12–15'],['Gesäßmaschine (optional)',2,'10–15'],['Abduktoren',2,'12–20'],['Adduktoren',2,'12–20'],['Wadenmaschine',2,'12–20']]}
+};
+function loadState(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='progress')drawCharts();window.scrollTo({top:0,behavior:'smooth'})}
+function currentPlan(){return document.getElementById('workoutSelect').value}
+function sessionId(){return dateKey()+'_'+currentPlan()}
+function getSession(){return state.workouts[sessionId()]||{}}
+function renderWorkout(){
+ const key=currentPlan(),p=plans[key],sess=getSession();document.getElementById('workoutTitle').textContent=p.title;document.getElementById('workoutDesc').textContent=p.desc;
+ let total=0,done=0,html='';
+ p.exercises.forEach((ex,i)=>{html+=`<div class="exercise"><div class="exercise-name">${i+1}. ${esc(ex[0])}</div><div class="exercise-meta">${ex[1]} Arbeitssätze · ${ex[2]} Wiederholungen</div>`;
+ for(let s=0;s<ex[1];s++){total++;let v=sess[i+'_'+s]||{kg:'',reps:'',done:false};if(v.done)done++;html+=`<div class="setrow"><div class="setnum">Satz ${s+1}</div><input aria-label="Gewicht Satz ${s+1}" type="number" min="0" step=".5" placeholder="kg" value="${esc(v.kg)}" onchange="setValue('${i}_${s}','kg',this.value)"><input aria-label="Wiederholungen Satz ${s+1}" type="number" min="0" step="1" placeholder="Wdh." value="${esc(v.reps)}" onchange="setValue('${i}_${s}','reps',this.value)"><button class="check ${v.done?'done':''}" aria-label="Satz erledigt" onclick="toggleSet('${i}_${s}')">${v.done?'✓':'○'}</button></div>`}html+='</div>'});
+ document.getElementById('exerciseList').innerHTML=html;document.getElementById('workoutCount').textContent=done+'/'+total;document.getElementById('workoutProgress').style.width=(done/total*100)+'%';
+}
+function setValue(k,field,value){let id=sessionId();state.workouts[id]??={};state.workouts[id][k]??={kg:'',reps:'',done:false};state.workouts[id][k][field]=value;localStorage.setItem(KEY,JSON.stringify(state))}
+function toggleSet(k){let id=sessionId();state.workouts[id]??={};state.workouts[id][k]??={kg:'',reps:'',done:false};state.workouts[id][k].done=!state.workouts[id][k].done;save();renderWorkout()}
+function resetWorkout(){if(!confirm('Sätze dieser Einheit zurücksetzen?'))return;delete state.workouts[sessionId()];save();renderWorkout()}
+function finishWorkout(){let id=sessionId();state.completed[id]=true;save();alert('Training als abgeschlossen markiert. Stark!');}
+function mealDay(){return state.meals[dateKey()]||[]}
+function addMeal(e){e.preventDefault();let m={id:Date.now(),name:document.getElementById('mealName').value,kcal:+document.getElementById('mealKcal').value||0,p:+document.getElementById('mealP').value||0,c:+document.getElementById('mealC').value||0,f:+document.getElementById('mealF').value||0};state.meals[dateKey()]??=[];state.meals[dateKey()].push(m);e.target.reset();document.getElementById('mealP').value=0;document.getElementById('mealC').value=0;document.getElementById('mealF').value=0;save()}
+function removeMeal(id){state.meals[dateKey()]=mealDay().filter(m=>m.id!==id);save()}
+function clearMeals(){if(confirm('Alle heutigen Mahlzeiten löschen?')){state.meals[dateKey()]=[];save()}}
+function sums(){return mealDay().reduce((a,m)=>({kcal:a.kcal+m.kcal,p:a.p+m.p,c:a.c+m.c,f:a.f+m.f}),{kcal:0,p:0,c:0,f:0})}
+function renderMeals(){let s=sums(),g=state.goals;['foodCalories','dashCalories'].forEach(id=>document.getElementById(id).textContent=Math.round(s.kcal));document.getElementById('foodGoal').textContent=g.kcal;document.getElementById('dashGoal').textContent=g.kcal;document.getElementById('foodProgress').style.width=Math.min(100,s.kcal/g.kcal*100)+'%';document.getElementById('calProgress').style.width=Math.min(100,s.kcal/g.kcal*100)+'%';document.getElementById('foodProtein').textContent=Math.round(s.p)+' g';document.getElementById('foodCarbs').textContent=Math.round(s.c)+' g';document.getElementById('foodFat').textContent=Math.round(s.f)+' g';document.getElementById('foodRemaining').textContent=Math.max(0,g.kcal-s.kcal)+' kcal';document.getElementById('calLeft').textContent=Math.max(0,g.kcal-s.kcal);document.getElementById('dashProtein').textContent=Math.round(s.p);document.getElementById('proteinGoalText').textContent=g.protein;document.getElementById('proteinProgress').style.width=Math.min(100,s.p/g.protein*100)+'%';
+ let list=mealDay();document.getElementById('mealList').innerHTML=list.length?list.map(m=>`<div class="meal"><div class="row"><b>${esc(m.name)}</b><button class="btn danger smallbtn" onclick="removeMeal(${m.id})">Entfernen</button></div><div class="sub">${m.kcal} kcal · E ${m.p} g · KH ${m.c} g · F ${m.f} g</div></div>`).join(''):'<div class="empty">Noch keine Mahlzeiten erfasst.</div>'}
+function renderWeek(){let days=[['Mo','Oberkörper'],['Di','Beine A'],['Mi','Oberkörper'],['Do','Beine B'],['Fr','Oberkörper']];document.getElementById('weekSummary').innerHTML=days.map((d,i)=>{let dt=new Date();let mon=(dt.getDay()+6)%7;let date=new Date(dt);date.setDate(dt.getDate()-mon+i);let type=i===1?'legsA':i===3?'legsB':'upper';let done=!!state.completed[dateKey(date)+'_'+type];return `<div class="statline"><span>${d[0]} · ${d[1]}</span><span style="color:${done?'var(--green)':'var(--muted)'}">${done?'✓ Erledigt':'○ Geplant'}</span></div>`}).join('')}
+function addMeasurement(e){e.preventDefault();let d=document.getElementById('measureDate').value,w=document.getElementById('measureWeight').value,wa=document.getElementById('measureWaist').value;if(w===''&&wa===''){alert('Bitte Gewicht oder Bauchumfang eintragen.');return}state.measurements=state.measurements.filter(x=>x.date!==d);state.measurements.push({date:d,weight:w===''?null:+w,waist:wa===''?null:+wa});state.measurements.sort((a,b)=>a.date.localeCompare(b.date));e.target.reset();document.getElementById('measureDate').value=dateKey();save();drawCharts()}
+function latest(field){let a=state.measurements.filter(x=>x[field]!==null&&x[field]!==undefined);return a.length?a[a.length-1][field]:'–'}
+function historyHtml(field,unit){let a=state.measurements.filter(x=>x[field]!==null&&x[field]!==undefined).slice().reverse().slice(0,8);return a.length?a.map(x=>`<div class="statline"><span>${esc(x.date)}</span><b>${x[field]} ${unit}</b></div>`).join(''):'<div class="empty">Noch keine Messungen erfasst.</div>'}
+function drawChart(id,field){let c=document.getElementById(id),ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=130*dpr;ctx.scale(dpr,dpr);let a=state.measurements.filter(x=>x[field]!==null&&x[field]!==undefined);ctx.clearRect(0,0,rect.width,130);if(!a.length){ctx.fillStyle='#9eacc4';ctx.font='13px system-ui';ctx.fillText('Messwerte eintragen, um den Verlauf zu sehen.',8,65);return}let vals=a.map(x=>x[field]),min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=1;max+=1}let pad=18,ww=rect.width-pad*2,hh=85;ctx.strokeStyle='#293850';ctx.lineWidth=1;for(let i=0;i<3;i++){let y=12+i*42;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(rect.width-pad,y);ctx.stroke()}ctx.strokeStyle='#43a5ff';ctx.lineWidth=2.5;ctx.beginPath();a.forEach((x,i)=>{let px=pad+(a.length===1?ww/2:i/(a.length-1)*ww),py=12+(max-x[field])/(max-min)*hh;i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();a.forEach((x,i)=>{let px=pad+(a.length===1?ww/2:i/(a.length-1)*ww),py=12+(max-x[field])/(max-min)*hh;ctx.fillStyle='#32df9b';ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill()});ctx.fillStyle='#aab7ce';ctx.font='10px system-ui';ctx.fillText(a[0].date, pad, 122);ctx.fillText(a[a.length-1].date,Math.max(pad,rect.width-pad-65),122)}
+function drawCharts(){drawChart('weightChart','weight');drawChart('waistChart','waist');document.getElementById('weightHistory').innerHTML=historyHtml('weight','kg');document.getElementById('waistHistory').innerHTML=historyHtml('waist','cm')}
+function renderMeasures(){document.getElementById('dashWeight').textContent=latest('weight');document.getElementById('dashWaist').textContent=latest('waist')}
+function saveGoals(e){e.preventDefault();state.goals.kcal=+document.getElementById('goalKcal').value;state.goals.protein=+document.getElementById('goalProtein').value;save();alert('Tagesziele gespeichert.')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fittrack-sicherung-'+dateKey()+'.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.goals||!x.meals||!x.measurements)throw 0;if(confirm('Vorhandene Daten durch Sicherung ersetzen?')){state={...structuredClone(defaults),...x};save();alert('Import abgeschlossen.')}}catch(err){alert('Datei konnte nicht gelesen werden.')}e.target.value=''};r.readAsText(f)}
+function wipeData(){if(confirm('Wirklich alle FitTrack-Daten auf diesem Gerät löschen?')){localStorage.removeItem(KEY);state=structuredClone(defaults);save()}}
+function renderAll(){renderMeals();renderWeek();renderMeasures();renderWorkout();document.getElementById('goalKcal').value=state.goals.kcal;document.getElementById('goalProtein').value=state.goals.protein}
+document.getElementById('mealForm').addEventListener('submit',addMeal);document.getElementById('measureForm').addEventListener('submit',addMeasurement);document.getElementById('goalForm').addEventListener('submit',saveGoals);
+document.getElementById('today').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'2-digit',month:'short'}).format(new Date());document.getElementById('measureDate').value=dateKey();
+renderAll();window.addEventListener('resize',()=>{if(document.getElementById('progress').classList.contains('active'))drawCharts()});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

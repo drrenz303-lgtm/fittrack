@@ -1,0 +1,11 @@
+{
+  "name": "FitTrack – Training & Ernährung",
+  "short_name": "FitTrack",
+  "description": "Lokaler Fitness- und Ernährungstracker",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d19",
+  "theme_color": "#0b1020",
+  "icons": []
+}
